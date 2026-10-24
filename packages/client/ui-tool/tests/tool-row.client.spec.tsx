@@ -359,11 +359,11 @@ describe('ToolRow', () => {
         newText: 'start\nsecond\nthird\nnew\nfourth\nfifth\nend',
       }] },
     }} />)
-    expect(view.container.querySelector('[data-disclosure-row]')?.textContent).toContain('+1 -1')
+    expect(view.container.querySelector('[data-disclosure-row]')?.textContent).toContain('(+1) (-1)')
     expect(view.container.querySelector('[data-diff]')).toBeNull()
     fireEvent.click(view.getByRole('button'))
-    expect(view.getAllByText('+1')).toHaveLength(1)
-    expect(view.getAllByText('-1')).toHaveLength(1)
+    expect(view.getAllByText('(+1)')).toHaveLength(1)
+    expect(view.getAllByText('(-1)')).toHaveLength(1)
     expect(view.getAllByText('start')).toHaveLength(1)
     expect(view.getAllByText('end')).toHaveLength(1)
     expect(view.getByText('old', { exact: true })).toBeTruthy()
@@ -493,12 +493,12 @@ describe('ToolRow', () => {
   it('places the summary suffix before diff totals without replacing them', () => {
     const diff = { card: { diffs: [{ path: 'out.txt', oldText: null, newText: 'one\ntwo\n' }] } }
     const view = render(<ToolRow {...rowProps} variant="write" summary="out.txt" summarySuffix="2KB" diff={diff} />)
-    expect(view.container.querySelector('[data-disclosure-row]')?.textContent).toMatch(/2KB.*\+2 -0/)
+    expect(view.container.querySelector('[data-disclosure-row]')?.textContent).toMatch(/2KB.*\(\+2\) \(-0\)/)
     for (const state of ['error', 'stopped'] as const) {
       view.rerender(<ToolRow {...rowProps} state={state} summarySuffix="2KB" diff={diff} />)
       expect(view.queryByText('2KB')).toBeNull()
-      expect(view.queryByText('+2')).toBeNull()
-      expect(view.queryByText('-0')).toBeNull()
+      expect(view.queryByText('(+2)')).toBeNull()
+      expect(view.queryByText('(-0)')).toBeNull()
     }
   })
 

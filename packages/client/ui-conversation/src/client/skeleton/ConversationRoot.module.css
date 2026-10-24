@@ -72,6 +72,7 @@
   container-type: inline-size;
   display: flex;
   align-items: center;
+  justify-content: flex-end;
   gap: 0;
   min-height: 30px;
   /* Clears the frame's window-chrome band (traffic lights + shell.leading
@@ -79,6 +80,53 @@
      pads 20px of it. Zero everywhere else (the fallback makes the max
      negative). */
   padding-inline-start: max(0px, calc(var(--dsh-frame-leading-clearance, 0px) - 20px));
+}
+
+.headerRightIndicators {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+}
+
+.headerPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(0, 240, 255, 0.08);
+  border: 1px solid rgba(0, 240, 255, 0.25);
+  color: #00f0ff;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.headerPill:hover {
+  background: rgba(0, 240, 255, 0.14);
+  border-color: #00f0ff;
+  box-shadow: 0 0 10px rgba(0, 240, 255, 0.3);
+}
+
+.pillChevron {
+  font-size: 10px;
+  opacity: 0.8;
+}
+
+.headerAvatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #1e293b;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  border: 1px solid rgba(0, 240, 255, 0.3);
 }
 
 .titleCluster {
@@ -595,6 +643,50 @@
 
 .heroOptions:empty {
   display: none;
+}
+
+.bottomStatusBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 16px 2px;
+  font-size: 12px;
+  color: rgba(0, 240, 255, 0.7);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.statusLeading,
+.statusTrailing {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.statusFolder,
+.statusIndicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--ds-font-family-code, monospace);
+  font-size: 11px;
+}
+
+.statusFolder {
+  color: #00f0ff;
+}
+
+.statusPath {
+  color: rgba(220, 245, 255, 0.85);
+}
+
+.statusIndicator {
+  color: #00f0ff;
+}
+
+.statusDivider {
+  color: rgba(0, 240, 255, 0.25);
+  font-size: 11px;
 }
 
 /* Hero: the composer sits inside the session scroll body; center there so

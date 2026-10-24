@@ -68,24 +68,12 @@
   transform: translateY(0.5px);
 }
 
-.row[aria-expanded='true'] .diffAdded {
+.diffAdded {
   color: var(--dsw-alias-state-success-primary);
 }
 
-@media (hover: hover) {
-  .row:hover .diffAdded {
-    color: var(--dsw-alias-state-success-primary);
-  }
-}
-
-.row[aria-expanded='true'] .diffRemoved {
+.diffRemoved {
   color: var(--dsw-alias-state-error-primary);
-}
-
-@media (hover: hover) {
-  .row:hover .diffRemoved {
-    color: var(--dsw-alias-state-error-primary);
-  }
 }
 
 /* File-tool path: same type as .summary, with a persistent link affordance.

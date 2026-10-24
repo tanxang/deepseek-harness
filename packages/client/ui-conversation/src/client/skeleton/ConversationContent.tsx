@@ -167,6 +167,33 @@ export function ConversationContent(props: ConversationContentProps) {
       {hero && heroWorkspaceRow}
       {zone !== undefined && renderSlot('conversation.input.dock', zone)}
       {inputBar}
+      <div className={css.bottomStatusBar}>
+        <div className={css.statusLeading}>
+          <span className={css.statusFolder}>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#00f0ff" strokeWidth="2">
+              <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
+            </svg>
+            <span className={css.statusPath}>{cwd ? (cwd.startsWith('/home/') ? `~/${cwd.split('/').slice(3).join('/')}` : cwd) : (chipTitle ?? '~/projects')}</span>
+          </span>
+        </div>
+        <div className={css.statusTrailing}>
+          <span className={css.statusIndicator}>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#00f0ff" strokeWidth="2">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="2" y1="12" x2="22" y2="12" />
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+            </svg>
+            联网: 开
+          </span>
+          <span className={css.statusDivider}>|</span>
+          <span className={css.statusIndicator}>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="#00f0ff">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+            </svg>
+            自动执行: 开
+          </span>
+        </div>
+      </div>
     </div>
   )
 

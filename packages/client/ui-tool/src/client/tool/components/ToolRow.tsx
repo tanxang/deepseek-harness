@@ -250,7 +250,7 @@ export const ToolRow = memo(function ToolRow({
       )}
       {totals !== null && (
         <TextShimmer className={clsx(css.summarySuffix, css.diffStat)}>
-          <span className={css.diffAdded}>{`+${totals.added}`}</span>{' '}<span className={css.diffRemoved}>{`-${totals.removed}`}</span>
+          <span className={css.diffAdded}>{`(+${totals.added})`}</span>{' '}<span className={css.diffRemoved}>{`(-${totals.removed})`}</span>
         </TextShimmer>
       )}
     </>

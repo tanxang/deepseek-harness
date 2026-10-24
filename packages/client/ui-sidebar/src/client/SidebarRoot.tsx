@@ -66,6 +66,7 @@ function officialEntry(id: string): 'plugin' | 'cron' | undefined {
 /** Each panel row subscribes only to its own selection state. */
 function PanelRow({ id, label, wide, usePanelInfo, selectPanel, trackEntryClick, renderSlot }: PanelRowProps) {
   const active = usePanelInfo(info => info.activePanelId === id)
+  const englishSubtitle = id === 'plugins' ? 'Plugins' : id === 'schedules' ? 'Tasks' : id
   return (
     <Tooltip label={label} delayMs={500} disabled={wide}>
       <button
@@ -83,8 +84,9 @@ function PanelRow({ id, label, wide, usePanelInfo, selectPanel, trackEntryClick,
           {renderSlot('sidebar.panellist', { size: wide ? 16 : 18, active }, { only: id })}
         </span>
         {wide && (
-          <span className={clsx(css.panelTitle, css.wide)}>
-            {label}
+          <span className={clsx(css.panelTitleGroup, css.wide)}>
+            <span className={css.panelTitleMain}>{label}</span>
+            <span className={css.panelTitleSub}>{englishSubtitle}</span>
           </span>
         )}
       </button>
@@ -354,39 +356,58 @@ export function SidebarRoot({
         </Tooltip>
       )}
 
-      {panels.length > 0 && (
-        <nav className={css.panelList} aria-label={t('panels.label')}>
-          {panels.filter(({ id }) => id === FIXED_PANEL_ID || !unpinned.includes(id)).map(({ id, label }) => (
-            <PanelRow
-              key={id}
-              id={id}
-              label={label}
-              wide={wide}
-              usePanelInfo={usePanelInfo}
-              selectPanel={selectPanel}
-              trackEntryClick={trackEntryClick}
-              renderSlot={renderSlot}
-            />
-          ))}
-          {hasEntryActions && (
-            <PanelMoreMenu
-              wide={wide}
-              label={t('panels.more')}
-              entries={panels.filter(({ id }) => id !== FIXED_PANEL_ID)
-                .map(({ id, label }) => ({ id, label, pinned: !unpinned.includes(id), active: id === activePanelId }))}
-              onOpen={(id) => {
-                const entry = officialEntry(id)
-                if (entry !== undefined) trackEntryClick({ menu_name: entry, position: 'sidebar_more' })
-                const panel = panels.find(candidate => candidate.id === id)
-                if (panel !== undefined) selectPanel(panel.id)
-              }}
-              onPinnedChange={setPinned}
-              trackEntryClick={trackEntryClick}
-              renderSlot={renderSlot}
-            />
-          )}
-        </nav>
-      )}
+      <nav className={css.panelList} aria-label={t('panels.label')}>
+        <Tooltip label="对话" delayMs={500} disabled={wide}>
+          <button
+            type="button"
+            className={clsx(css.panelRow, activePanelId === null && css.panelActive)}
+            aria-label="对话"
+            aria-current={activePanelId === null ? 'page' : undefined}
+            onClick={() => {
+              selectPanel(null)
+            }}
+          >
+            <span className={css.panelGlyph} aria-hidden="true">
+              <IconNewChatOutlineRegular size={wide ? 16 : 18} />
+            </span>
+            {wide && (
+              <span className={clsx(css.panelTitleGroup, css.wide)}>
+                <span className={css.panelTitleMain}>对话</span>
+                <span className={css.panelTitleSub}>Chat</span>
+              </span>
+            )}
+          </button>
+        </Tooltip>
+        {panels.filter(({ id }) => id === FIXED_PANEL_ID || !unpinned.includes(id)).map(({ id, label }) => (
+          <PanelRow
+            key={id}
+            id={id}
+            label={label}
+            wide={wide}
+            usePanelInfo={usePanelInfo}
+            selectPanel={selectPanel}
+            trackEntryClick={trackEntryClick}
+            renderSlot={renderSlot}
+          />
+        ))}
+        {hasEntryActions && (
+          <PanelMoreMenu
+            wide={wide}
+            label={t('panels.more')}
+            entries={panels.filter(({ id }) => id !== FIXED_PANEL_ID)
+              .map(({ id, label }) => ({ id, label, pinned: !unpinned.includes(id), active: id === activePanelId }))}
+            onOpen={(id) => {
+              const entry = officialEntry(id)
+              if (entry !== undefined) trackEntryClick({ menu_name: entry, position: 'sidebar_more' })
+              const panel = panels.find(candidate => candidate.id === id)
+              if (panel !== undefined) selectPanel(panel.id)
+            }}
+            onPinnedChange={setPinned}
+            trackEntryClick={trackEntryClick}
+            renderSlot={renderSlot}
+          />
+        )}
+      </nav>
 
       {/* The browsing region fills the column between the controls and the
           foot in both states; its rail icon column rides the same slot. */}

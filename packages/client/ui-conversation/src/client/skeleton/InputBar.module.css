@@ -53,14 +53,12 @@
   width: 100%;
   max-width: var(--dsh-composer-card-max-width);
   padding-top: 8px;
-  /* Input stroke: the light neutral (l2, one step above the menus' l1),
-     drawn as the elevation hairline so it costs no layout; the shadow is the
-     soft elevation tier. Fill: the input surface token (elevated in dark). */
-  border: 0;
-  --dsw-elevation-stroke-color: var(--dsw-alias-border-l2);
+  /* Cyber neon glowing border and dark glass background */
+  border: 1px solid rgba(0, 240, 255, 0.45);
   border-radius: var(--dsw-radius-panel);
-  background: var(--dsw-specific-input-major);
-  box-shadow: var(--dsw-elevation-soft);
+  background: rgba(5, 12, 28, 0.92);
+  box-shadow: 0 0 22px rgba(0, 240, 255, 0.2), inset 0 0 12px rgba(0, 240, 255, 0.05);
+  backdrop-filter: blur(12px);
   /* The draft text follows the Settings font-size preference (the textarea,
      mirror, and backdrop all inherit from here, so the three layers stay in
      step); the line height keeps the default 10px leading via the shared px
@@ -74,6 +72,12 @@
      (see ui-theme styles/scrollbar.css for the rebinding contract). */
   --dsh-scrollbar-thumb: var(--dsw-alias-scrollbar-bg-l2);
   --dsh-scrollbar-thumb-hover: var(--dsw-alias-scrollbar-hover-l2);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.card:focus-within {
+  border-color: #00f0ff;
+  box-shadow: 0 0 26px rgba(0, 240, 255, 0.35), inset 0 0 16px rgba(0, 240, 255, 0.08);
 }
 
 @media (pointer: coarse) {
@@ -323,7 +327,7 @@
   }
 }
 
-/* Attach circle (figma + control): 28px, selector fill, primary glyph. */
+/* Attach circle (figma + control): 28px, cyber neon styling. */
 .add {
   display: grid;
   place-items: center;
@@ -333,14 +337,16 @@
   border: none;
   border-radius: 999px;
   corner-shape: round;
-  background: var(--dsw-specific-selector);
-  color: var(--dsw-alias-label-primary);
+  background: transparent;
+  color: #00f0ff;
   cursor: pointer;
+  transition: all 0.15s ease;
 }
 
 @media (hover: hover) {
   .add:hover:not(:disabled) {
-    background: var(--dsw-alias-interactive-bg-hover-solid);
+    background: rgba(0, 240, 255, 0.12);
+    box-shadow: 0 0 10px rgba(0, 240, 255, 0.25);
   }
 }
 
@@ -383,33 +389,28 @@
   cursor: default;
 }
 
-/* Primary send (figma IconButton 34:10465): 34px circle, #3964FE light /
-   #679EFE dark — the info-fill pair (500→400), NOT button-primary (ink);
-   white glyph; empty text = 0.4 opacity. */
+/* Primary send: rounded rectangle button, cyber neon blue gradient with glowing shadow */
 .primary {
   display: grid;
   place-items: center;
   flex: none;
-  width: 34px;
-  height: 34px;
+  width: 38px;
+  height: 32px;
   border: none;
-  border-radius: 999px;
-  corner-shape: round;
-  background: var(--dsw-alias-button-info-fill);
-  /* Static white, not the foreground token: the arrow stays white on the blue
-     fill in both themes (design 34:10465). */
+  border-radius: 8px;
+  background: linear-gradient(135deg, #0077ff 0%, #00e5ff 100%);
+  box-shadow: 0 0 14px rgba(0, 229, 255, 0.45);
   color: #fff;
   cursor: pointer;
-  transition: background-color 100ms ease;
-  /* Opts out of the row's 2px downward shift (.row top pad): the send circle
-     keeps its original seat while the smaller chips sit lower. Transform, not
-     margin, so flex centering math is untouched. */
+  transition: all 120ms ease;
   transform: translateY(-2px);
 }
 
 @media (hover: hover) {
   .primary:hover:not(:disabled) {
-    background: var(--dsw-alias-button-info-hover);
+    background: linear-gradient(135deg, #0088ff 0%, #00f0ff 100%);
+    box-shadow: 0 0 20px rgba(0, 240, 255, 0.7);
+    transform: translateY(-2px) scale(1.04);
   }
 }
 

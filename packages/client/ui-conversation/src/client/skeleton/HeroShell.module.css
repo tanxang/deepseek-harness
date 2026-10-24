@@ -1,6 +1,131 @@
-/* NEW SESSION hero (figma Input_Bottom 75:8208): fish + title, workspace chip
-   above the shared InputBar card. The input itself is InputBar — only stack
-   geometry and the chip live here. */
+/* NEW SESSION hero (figma Input_Bottom 75:8208): cyber logo + tagline, 4 action cards,
+   and workspace chip above the shared InputBar card. */
+
+.headlineCyber {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.cyberLogoTitle {
+  font-size: 54px;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 0.08em;
+  background: linear-gradient(180deg, #e0f9ff 0%, #00e5ff 45%, #0088ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 24px rgba(0, 229, 255, 0.75)) drop-shadow(0 0 45px rgba(0, 119, 255, 0.4));
+  user-select: none;
+}
+
+.cyberTaglineMain {
+  font-size: 20px;
+  font-weight: 600;
+  color: #ffffff;
+  letter-spacing: 0.06em;
+  text-shadow: 0 0 14px rgba(0, 240, 255, 0.5);
+}
+
+.cyberTaglineSub {
+  font-size: 14px;
+  color: rgba(160, 215, 255, 0.75);
+  letter-spacing: 0.02em;
+}
+
+.starterCards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+@media (max-width: 860px) {
+  .starterCards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.starterCard {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 18px;
+  border-radius: 8px;
+  background: rgba(6, 16, 36, 0.82);
+  border: 1px solid rgba(0, 240, 255, 0.28);
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.15s ease-in-out;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+}
+
+.starterCard::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  border-top: 2px solid #00f0ff;
+  border-left: 2px solid #00f0ff;
+}
+
+.starterCard::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 8px;
+  height: 8px;
+  border-bottom: 2px solid #00f0ff;
+  border-right: 2px solid #00f0ff;
+}
+
+@media (hover: hover) {
+  .starterCard:hover {
+    background: rgba(0, 240, 255, 0.08);
+    border-color: #00f0ff;
+    box-shadow: 0 0 18px rgba(0, 240, 255, 0.35);
+    transform: translateY(-2px);
+  }
+}
+
+.cardIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+
+.cardTextGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.cardTitle {
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+.cardSubtitle {
+  font-size: 12px;
+  color: rgba(180, 220, 255, 0.65);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 
 .root {
   display: flex;

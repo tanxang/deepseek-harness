@@ -20,7 +20,30 @@ export function ConversationHeader({ sessionId, useSession, useConversation, ren
         {renderSlot('conversation.header.leading', {})}
       </div>
       {sessionId === undefined
-        ? <div className={css.titleRow} />
+        ? (
+          <div className={css.titleRow}>
+            <div className={css.headerRightIndicators}>
+              <div className={css.headerPill}>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#00f0ff" strokeWidth="2">
+                  <circle cx="12" cy="12" r="10" />
+                  <line x1="2" y1="12" x2="22" y2="12" />
+                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                </svg>
+                <span>Gemini 3.8 Flash High</span>
+                <span className={css.pillChevron}>▾</span>
+              </div>
+              <div className={css.headerPill}>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#00f0ff" strokeWidth="2">
+                  <circle cx="12" cy="12" r="10" />
+                  <line x1="2" y1="12" x2="22" y2="12" />
+                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                </svg>
+                <span>联网: 开</span>
+              </div>
+              <div className={css.headerAvatar}>J</div>
+            </div>
+          </div>
+        )
         : renderSlot('conversation.session.header', { hideChrome: blank })}
     </header>
   )

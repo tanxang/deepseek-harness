@@ -67,6 +67,13 @@
     - id: session-log-download
       name: '@deepseek-ai/dsh-session-log-export'
 
+    - id: llm-openai-compatible
+      name: '@deepseek-ai/dsh-llm-openai-compatible'
+      config:
+        baseUrl: !!js process.env.OPENAI_BASE_URL || 'https://api.openai.com/v1'
+        apiKey: !!js process.env.OPENAI_API_KEY || ''
+        model: !!js process.env.OPENAI_MODEL || 'gpt-4o'
+
     # Session-header "Open In..." split button over the host application
     # resolution (macOS/Windows/Linux; a host with no resolved application
     # renders no button). Two halves: the host routes and the browser surface.
@@ -519,6 +526,8 @@
 
 - id: skill-filesystem
   disabled: true
+  config:
+    includeDefaultRoots: false
 
 - id: tool-skill
   disabled: true
