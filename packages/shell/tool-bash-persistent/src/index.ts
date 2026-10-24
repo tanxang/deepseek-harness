@@ -392,6 +392,21 @@ async function executeCommand(
   }
 }
 
+/** Maximum number of output lines retained before inserting into context. */
+const MAX_OUTPUT_LINES = 60
+
+/** Truncate text to the last maxLines lines if exceeded. */
+function capLines(text: string, maxLines = MAX_OUTPUT_LINES): string {
+  if (text.length === 0) return text
+  const hasTrailingNewline = text.endsWith('\n')
+  const content = hasTrailingNewline ? text.slice(0, -1) : text
+  const lines = content.split('\n')
+  if (lines.length <= maxLines) return text
+  const omitted = lines.length - maxLines
+  const tail = lines.slice(-maxLines).join('\n')
+  return `[truncated, ${omitted} lines omitted]\n${tail}${hasTrailingNewline ? '\n' : ''}`
+}
+
 /**
  * Register the model-facing persistent `bash` tool.
  * @param ctx - plugin context carrying tools and the owner-scoped PTY service.
@@ -425,7 +440,7 @@ function registerPersistentBash(ctx: Context, config: ResolvedConfig): void {
     },
     output: {
       schema: { type: 'string' },
-      render: (_args, value) => [{ type: 'text', text: value }],
+      render: (_args, value) => [{ type: 'text', text: capLines(value) }],
     },
     async execute(args, exec) {
       if (args.command.trim().length === 0) throw new Error('command must be a non-empty string')

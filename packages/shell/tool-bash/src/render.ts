@@ -8,10 +8,26 @@ import type { ShellRunResult, ShellSandboxInfo, CollectedOutput } from '@deepsee
 import type { SandboxMode } from '@deepseek-ai/dsh-sandbox'
 import { escalationHintMarker, sandboxDenialMarker } from '@deepseek-ai/dsh-sandbox'
 
+/** Maximum number of output lines retained from stdout/stderr before inserting into context. */
+export const MAX_OUTPUT_LINES = 60
+
+/** Truncate text to the last maxLines lines if exceeded. */
+export function capLines(text: string, maxLines = MAX_OUTPUT_LINES): string {
+  if (text.length === 0) return text
+  const hasTrailingNewline = text.endsWith('\n')
+  const content = hasTrailingNewline ? text.slice(0, -1) : text
+  const lines = content.split('\n')
+  if (lines.length <= maxLines) return text
+  const omitted = lines.length - maxLines
+  const tail = lines.slice(-maxLines).join('\n')
+  return `[truncated, ${omitted} lines omitted]\n${tail}${hasTrailingNewline ? '\n' : ''}`
+}
+
 /** Append the truncation notice (with the full-output spill path) to a stream's text. */
 function streamText(output: CollectedOutput): string {
-  if (!output.truncated) return output.text
-  return `${output.text}\n[output truncated; full output: ${output.spillPath ?? '(unavailable)'}]`
+  const capped = capLines(output.text)
+  if (!output.truncated) return capped
+  return `${capped}\n[output truncated; full output: ${output.spillPath ?? '(unavailable)'}]`
 }
 
 /**

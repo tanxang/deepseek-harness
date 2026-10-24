@@ -1139,6 +1139,14 @@ describe('renderResult', () => {
       .toBe('tail\n[output truncated; full output: (unavailable)]')
   })
 
+  it('truncates stdout exceeding 60 lines to the last 60 lines with a truncation note', () => {
+    const lines = Array.from({ length: 80 }, (_, i) => `line ${i + 1}`).join('\n')
+    const rendered = renderResult({ ...base, stdout: { text: lines, truncated: false } })
+    expect(rendered).toContain('[truncated, 20 lines omitted]\nline 21')
+    expect(rendered).not.toContain('line 20\n')
+    expect(rendered).toContain('line 80')
+  })
+
   it('reports sandbox denials before exit status and hints only when escalation is advertised', () => {
     const result: ShellRunResult = {
       exitCode: 1,

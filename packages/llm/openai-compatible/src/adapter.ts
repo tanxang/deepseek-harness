@@ -248,6 +248,11 @@ export class OpenAiCompatibleAdapter extends LlmAdapter {
           prompt_tokens?: number
           completion_tokens?: number
           total_tokens?: number
+          prompt_tokens_details?: {
+            cached_tokens?: number
+          }
+          prompt_cache_hit_tokens?: number
+          cache_read_input_tokens?: number
         }
       }
       try {
@@ -257,10 +262,14 @@ export class OpenAiCompatibleAdapter extends LlmAdapter {
       }
 
       if (parsed.usage) {
+        const cacheRead = parsed.usage.prompt_tokens_details?.cached_tokens
+          ?? parsed.usage.prompt_cache_hit_tokens
+          ?? parsed.usage.cache_read_input_tokens
         usage = {
           inputTokens: parsed.usage.prompt_tokens ?? 0,
           outputTokens: parsed.usage.completion_tokens ?? 0,
           totalTokens: parsed.usage.total_tokens ?? 0,
+          ...cacheRead !== undefined ? { cacheReadTokens: cacheRead } : {},
         }
       }
 
